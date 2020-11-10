@@ -1,11 +1,9 @@
 # csexec
 
-## Quick Demo
-Install an experimental build of cswrap from copr:
+## Quick Demo (x86_64 only for now)
+Install `csexec`, which is available in the `cswrap` package:
 ```sh
-$ sudo yum copr enable kdudka/csexec
-$ sudo yum install cswrap
-$ sudo yum update glibc
+$ sudo yum install csexec
 ```
 
 Tweak environment such that any build will use `/usr/bin/csexec-loader` as ELF interpreter:
