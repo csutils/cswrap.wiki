@@ -40,5 +40,6 @@ $ CSEXEC_WRAP_CMD=$'strace\a-e\aopenat\a-o\a/dev/tty' make check
 We can also use csexec to dynamically analyze unmodified source RPM packages:
 ```sh
 $ koji download-build -a src logrotate-3.17.0-3.fc33
-$ CSEXEC_WRAP_CMD=$'valgrind\a--quiet\a--xml=yes\a--xml-file=/tmp/logrotate-valgrind-%p-%n.xml' rpmbuild --rebuild ./logrotate-3.17.0-3.fc33.src.rpm
+$ export CSEXEC_WRAP_CMD=$'valgrind\a--quiet\a--xml=yes\a--xml-file=/tmp/logrotate-valgrind-%p-%n.xml'
+$ rpmbuild --rebuild ./logrotate-3.17.0-3.fc33.src.rpm
 ```
