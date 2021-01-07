@@ -1,6 +1,14 @@
-# csexec
+# csexec - a dynamic linker wrapper
 
-## Quick Demo (x86_64 only for now)
+The ultimate goal is to run dynamic analyzers and formal verifiers on RPM packages fully automatically.  We already know how to tweak the build process, how to hook static analyzers on compiler invocation, and how to capture their results.  This is, however, not so easy with dynamic analyzers.  The `%check` section of RPM packages can use arbitrary testing frameworks and scripting languages to verify the binaries produced in the `%build` section.  Our goal is to dynamically analyze (or formally verify) the produced binaries.  At the same time, we want to interfere with all the testing frameworks as little as possible.
+
+`csexec-loader` is a binary that can be set as ELF interpreter while linking binaries in `%build` section of RPM packages.  When the resulting binary is executed, the loader executes `csexec` passing it real path of the executable as `argv[0]`, followed by the original command-line arguments.  Then `csexec` runs the dynamic linker explicitly to execute the original binary.  Optionally, `csexec` inserts an execution wrapper (e.g. valgrind) if the `CSEXEC_WRAP_CMD` environment variable is set at run time.  The string may optionally contain `BEL`-separated list of arguments that will be passed to the wrapper in front of the path to the dynamic linker executable.
+
+There are some constrains on the implementation of ELF interpreters.  Namely it does not work well if an ELF interpreter itself uses the system ELF interpreter or the C run-time in general, which is tightly coupled with the system ELF interpreter.  Therefore `csexec-loader` is [implemented](https://github.com/kdudka/cswrap/blob/master/csexec-loader.c) such that it does not rely on any C run-time libraries.
+
+The current implementation works on `x86_64` only for now.
+
+## Quick Demo
 Install `csexec`, which is available in the `cswrap` package:
 ```sh
 $ sudo yum install csexec
