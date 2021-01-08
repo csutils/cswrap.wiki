@@ -63,4 +63,4 @@ $ koji download-build -a src logrotate-3.17.0-3.fc33
 $ csmock -t valgrind -r fedora-rawhide-x86_64 ./logrotate-3.17.0-3.fc33.src.rpm
 $ tar -xvf ./logrotate-3.17.0-3.fc33.tar.xz '*/valgrind-capture/'
 ```
-Likewise, there is `csmock-plugin-strace` that runs the `%check` section of a source RPM package through `strace`.  It is not yet supported to use both the plug-ins in a single run of csmock.  This should eventually be resolved by extending csmock to be able to run `%check` (together with `%install` due to a limitation of `rpm-build`) without a full rebuild of the package.
+Likewise, there is `csmock-plugin-strace` that runs the `%check` section of a source RPM package through `strace`.  It is not yet supported to use both the plug-ins in a single run of csmock.  This is going to be resolved by extending csmock to be able to run `%check` (together with `%install` due to a limitation of `rpm-build`) repeatedly without a full rebuild of the package.
