@@ -24,6 +24,7 @@ Build a Fedora package as usually:
 ```sh
 $ fedpkg clone -a logrotate
 $ cd logrotate
+$ git checkout f33
 $ fedpkg compile
 ```
 
