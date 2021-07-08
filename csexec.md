@@ -9,9 +9,9 @@ There are some constrains on the implementation of ELF interpreters.  Namely, it
 The current implementation works on `x86_64` only for now.
 
 ## Quick Demo
-Install `csexec`, which is available in the `cswrap` package:
+Install `csexec`, `cswrap`, and `fedpkg` packages:
 ```sh
-$ sudo yum install csexec
+$ sudo yum install csexec cswrap fedpkg
 ```
 
 Tweak environment such that any build will use `/usr/bin/csexec-loader` as ELF interpreter:
